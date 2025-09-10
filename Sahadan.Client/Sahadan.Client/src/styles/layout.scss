@@ -1,0 +1,67 @@
+// Variables
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 60px;
+$right-panel-width: 320px;
+$primary-color: #1565c0;
+$secondary-color: #2196f3;
+$background-color: #0d223a;
+$text-color: #e3f2fd;
+$border-color: #1e3556;
+
+// Main Layout
+.main-layout {
+  display: flex;
+  height: 100vh;
+  background-color: $background-color;
+  color: $text-color;
+  transition: all 0.3s ease;
+
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  position: relative;
+  transition: margin-left 0.3s ease;
+
+  &.sidebar-open {
+    margin-left: 0;
+  }
+
+  &.sidebar-closed {
+    margin-left: -$sidebar-width;
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 1.2rem;
+  color: $secondary-color;
+}
+
+// Loading spinner
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid $border-color;
+  border-top: 4px solid $primary-color;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .content-area {
+    &.sidebar-open {
+      margin-left: -$sidebar-width;
+    }
+  }
+} 

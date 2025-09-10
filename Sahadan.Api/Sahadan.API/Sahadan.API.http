@@ -1,0 +1,27 @@
+@Sahadan.API_HostAddress = htt
+//localhost:5158
+
+GET {{Sahadan.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{Sahadan.API_HostAddress}}/api/teams
+Content-Type: application/json
+{
+  "Name": "Fenerbahce",
+  "LeagueId": 1
+}
+###
+
+PUT {{Sahadan.API_HostAddress}}/api/teams/1
+Content-Type: application/json
+{
+  "Id": 1,
+  "Name": "Goztepe",
+  "LeagueId": 2
+}
+###
+DELETE http://localhost:5158/api/players/1
+
+
